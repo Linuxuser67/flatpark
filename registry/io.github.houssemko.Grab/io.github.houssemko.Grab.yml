@@ -1,6 +1,6 @@
 id: io.github.houssemko.Grab
 runtime: org.gnome.Platform
-runtime-version: "50"
+runtime-version: "51"
 sdk: org.gnome.Sdk
 command: grab
 separate-locales: false
@@ -15,6 +15,8 @@ finish-args:
   - --socket=wayland
   - --socket=fallback-x11
   - --device=dri
+  # File-chooser helpers, as granted upstream.
+  - --talk-name=org.gtk.vfs.*
   # Completion notices go through the notification portal (GLib picks the
   # portal backend inside a sandbox), and sleep inhibition goes through the
   # Inhibit portal — neither needs a direct bus grant.
@@ -47,9 +49,9 @@ modules:
         filename: grab.tar.gz
         only-arches:
           - x86_64
-        url: https://github.com/houssemko/Grab/releases/download/v2.3.3/Grab-2.3.3-linux-x86_64.tar.gz
-        sha256: 320bbb867a178435795a41fdc3003ef3010f8b6546094f27e7f9c28fbf164e4d
-        size: 4817411
+        url: https://github.com/Linuxuser67/Grab/releases/download/v6.7.0/Grab-6.7.0-linux-x86_64.tar.gz
+        sha256: faaeccb104ba47a1eb6160b6ba9d2371feab2280bd41f23ef88f7025d2eb5697
+        size: 10795338
       # END MANAGED EXTRA-DATA
       - type: file
         path: apply_extra.sh

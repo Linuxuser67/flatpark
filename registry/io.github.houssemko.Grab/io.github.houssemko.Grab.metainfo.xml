@@ -4,24 +4,31 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
   <name>Grab</name>
-  <summary>A GNOME download manager with pause, resume and history</summary>
+  <summary>A GNOME download manager for files, video, galleries and torrents</summary>
   <description>
-    <p>
-      Queue, pause, resume and monitor file downloads with smart
-      auto-resume, in a native GNOME interface.
-    </p>
-    <p>A few optional capabilities are not granted by default; enable the ones you
+    <p>Grab is a native GNOME app for downloading at scale: direct file
+       links, videos and playlists, image galleries, and magnet links or
+       .torrent files, all in one queue.</p>
+    <p>Downloads can be paused, resumed and retried, with progress, speed
+       limits and history. Sites that need sign-in can use browser cookies
+       or a username and password entered in the download dialog, and a
+       companion browser extension can send pages and media straight to
+       the queue.</p>
+    <p>Some capabilities are not granted by default; enable the ones you
        need with "flatpak override":</p>
     <ul>
-      <li>Save downloads to a custom folder outside Downloads: <code>flatpak override --user --filesystem=/path/to/folder io.github.houssemko.Grab</code></li>
+      <li>Custom download folder outside Downloads: <code>flatpak override --user --filesystem=/path/to/folder io.github.houssemko.Grab</code></li>
+      <li>Browser-cookie sign-in for Chromium-family browsers (the app's
+        Preferences page shows the exact copyable command):
+        <code>flatpak override --user --talk-name=org.freedesktop.secrets io.github.houssemko.Grab</code></li>
     </ul>
   </description>
   <launchable type="desktop-id">io.github.houssemko.Grab.desktop</launchable>
   <developer id="io.github.houssemko">
     <name>Grab Contributors</name>
   </developer>
-  <url type="homepage">https://github.com/houssemko/Grab</url>
-  <url type="bugtracker">https://github.com/houssemko/Grab/issues</url>
+  <url type="homepage">https://github.com/Linuxuser67/Grab</url>
+  <url type="bugtracker">https://github.com/Linuxuser67/Grab/issues</url>
   <categories>
     <category>Network</category>
     <category>Utility</category>
@@ -42,6 +49,17 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="6.7.0" date="2026-12-14">
+      <description>
+        <ul>
+          <li>Sign-in: the download dialog now asks for a username and password only on sites that actually authenticate that way, with remembered logins stored in your system keyring; cookies-only, OAuth and API-key sites get matching guidance instead of a password form.</li>
+          <li>Torrents: fixed pausing then resuming in the same session wedging on Starting, fixed resume rows reporting the wrong progress while checking existing files, and Grab-owned torrent files now reopen after a restart without a retry prompt.</li>
+          <li>Captions: embedded subtitles now follow your subtitle language preference instead of whichever track arrived first.</li>
+          <li>Downloads are stricter about stalled, changed or malformed responses and manifests, and errors no longer leak sign-in secrets.</li>
+          <li>Dependency updates within existing constraints (yt-dlp held at 2.11.0 pending an upstream stable fix).</li>
+        </ul>
+      </description>
+    </release>
     <release version="2.3.3" date="2026-09-14">
       <description>
         <p>Fix: a preset GSettings schema path that lacks this app's schema no longer aborts startup — it is ignored in favor of the app's own install tree.</p>
